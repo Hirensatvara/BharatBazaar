@@ -19,12 +19,12 @@ class PaymentService
 
     public function __construct()
     {
-        $this->keyId         = (string) config('services.razorpay.key_id', '');
-        $this->keySecret     = (string) config('services.razorpay.key_secret', '');
-        $this->webhookSecret = (string) config('services.razorpay.webhook_secret', '');
-        $this->merchantName  = (string) config('services.razorpay.merchant_name', config('app.name', 'BharatBazaar'));
-        $this->currency      = strtoupper((string) config('services.razorpay.currency', 'INR'));
-        $this->mode          = (string) config('services.razorpay.mode', 'test');
+        $this->keyId         = trim((string) config('services.razorpay.key_id', ''));
+        $this->keySecret     = trim((string) config('services.razorpay.key_secret', ''));
+        $this->webhookSecret = trim((string) config('services.razorpay.webhook_secret', ''));
+        $this->merchantName  = trim((string) config('services.razorpay.merchant_name', config('app.name', 'BharatBazaar')));
+        $this->currency      = strtoupper(trim((string) config('services.razorpay.currency', 'INR')));
+        $this->mode          = strtolower(trim((string) config('services.razorpay.mode', 'test')));
     }
 
     public function isConfigured(): bool
