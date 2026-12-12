@@ -16,7 +16,8 @@ Render hosts the PHP/Docker container, and you can connect a free managed MySQL 
    - `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD`
    - `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, `RAZORPAY_WEBHOOK_SECRET`, `RAZORPAY_MODE=live` (or `test` during staging)
    - `MAIL_USERNAME`, `MAIL_PASSWORD`, `MAIL_FROM_ADDRESS`
-   - `BREVO_API_KEY` *(free Brevo API key from `brevo.com` — **required on Render Free plan** to send email OTPs over HTTPS port 443 because Render Free blocks outbound SMTP ports 25/465/587)*
+   - `GOOGLE_MAIL_WEBHOOK_URL` & `GOOGLE_MAIL_WEBHOOK_TOKEN` *(recommended on Render Free plan so OTP emails send directly from your Gmail over HTTPS port 443—no custom domain needed)*
+   - *(Optional alternative if you own a custom domain: `BREVO_API_KEY`)*
 5. Deploy! The container automatically runs `php artisan migrate --force`, seeds initial store data when `users` is empty (`RUN_SEED_ON_EMPTY=true`), links `public/storage`, and caches config/routes/views.
 
 ## 3. Configure Razorpay Webhook

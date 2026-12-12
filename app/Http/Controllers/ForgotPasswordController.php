@@ -88,7 +88,7 @@ class ForgotPasswordController extends Controller
             RateLimiter::clear($throttleKey);
             return redirect()->back()
                 ->withInput()
-                ->withErrors(['email' => 'Could not send OTP email. Please check mail settings (on Render Free hosting, configure BREVO_API_KEY over HTTPS).']);
+                ->withErrors(['email' => 'Could not send OTP email. Please check mail settings (on Render Free hosting, set GOOGLE_MAIL_WEBHOOK_URL).']);
         }
 
         return redirect()->route('password.reset')
@@ -226,7 +226,7 @@ class ForgotPasswordController extends Controller
             Log::error("Password reset OTP resend failed for {$email}: " . $e->getMessage());
             RateLimiter::clear($throttleKey);
             return redirect()->back()
-                ->withErrors(['resend' => 'Could not send OTP email. Please check mail settings (on Render Free hosting, configure BREVO_API_KEY over HTTPS).']);
+                ->withErrors(['resend' => 'Could not send OTP email. Please check mail settings (on Render Free hosting, set GOOGLE_MAIL_WEBHOOK_URL).']);
         }
 
         return redirect()->back()

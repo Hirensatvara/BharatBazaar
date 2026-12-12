@@ -70,6 +70,10 @@ services:
         value: "10"
       - key: BREVO_API_KEY
         sync: false
+      - key: GOOGLE_MAIL_WEBHOOK_URL
+        sync: false
+      - key: GOOGLE_MAIL_WEBHOOK_TOKEN
+        sync: false
       - key: RUN_MIGRATIONS
         value: "true"
       - key: RUN_SEED_ON_EMPTY

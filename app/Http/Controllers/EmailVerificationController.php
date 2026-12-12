@@ -77,7 +77,7 @@ class EmailVerificationController extends Controller
             Log::error('Verification OTP mail failed for ' . $user->email . ': ' . $e->getMessage());
             Cache::forget($this->otpCacheKey($user->id));
             return redirect()->back()->withErrors([
-                'otp' => 'Could not send email. Please check your mail settings (on Render Free hosting, configure BREVO_API_KEY over HTTPS). Error: ' . $e->getMessage(),
+                'otp' => 'Could not send email. Please check your mail settings (on Render Free hosting, set GOOGLE_MAIL_WEBHOOK_URL). Error: ' . $e->getMessage(),
             ]);
         }
 

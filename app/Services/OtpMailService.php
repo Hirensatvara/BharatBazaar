@@ -35,13 +35,36 @@ class OtpMailService
     }
 
     /**
-     * Send via Brevo HTTPS API when BREVO_API_KEY is set (recommended for Render Free Tier
-     * where outbound SMTP ports 25/465/587 are blocked), otherwise use Laravel's configured mailer.
+     * Deliver OTP emails via:
+     * 1. Google Apps Script HTTPS Web App (free Gmail sender over HTTPS port 443)
+     * 2. Brevo HTTPS API (if BREVO_API_KEY is set)
+     * 3. Standard Laravel Mailer (SMTP locally / Resend)
      */
     protected function deliver(User $user, string $subject, string $view, string $otp, Mailable $mailable): void
     {
-        $brevoKey = trim((string) config('services.brevo.key', ''));
+        $googleWebhookUrl = trim((string) config('services.google_mail.url', ''));
+        if ($googleWebhookUrl !== '') {
+            $html = view($view, ['user' => $user, 'otp' => $otp])->render();
+            $response = Http::acceptJson()
+                ->timeout(15)
+                ->post($googleWebhookUrl, [
+                    'token'   => (string) config('services.google_mail.token', ''),
+                    'to'      => $user->email,
+                    'subject' => $subject,
+                    'html'    => $html,
+                    'name'    => (string) config('mail.from.name', config('app.name', 'BharatBazaar')),
+                ]);
 
+            $json = $response->json();
+            if (!$response->successful() || (is_array($json) && isset($json['ok']) && $json['ok'] === false)) {
+                $detail = is_array($json) ? ($json['error'] ?? $response->body()) : $response->body();
+                throw new RuntimeException('Google Mail relay failed (' . $response->status() . '): ' . $detail);
+            }
+
+            return;
+        }
+
+        $brevoKey = trim((string) config('services.brevo.key', ''));
         if ($brevoKey !== '') {
             $fromEmail = (string) config('mail.from.address', 'hello@example.com');
             $fromName = (string) config('mail.from.name', config('app.name', 'BharatBazaar'));

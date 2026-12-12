@@ -26,6 +26,11 @@ return [
         'key' => env('BREVO_API_KEY'),
     ],
 
+    'google_mail' => [
+        'url'   => env('GOOGLE_MAIL_WEBHOOK_URL'),
+        'token' => env('GOOGLE_MAIL_WEBHOOK_TOKEN'),
+    ],
+
     'ses' => [
         'key' => env('AWS_ACCESS_KEY_ID'),
         'secret' => env('AWS_SECRET_ACCESS_KEY'),
