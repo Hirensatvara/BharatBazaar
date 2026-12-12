@@ -1,4 +1,4 @@
-﻿@extends('layouts.vendor')
+@extends('layouts.vendor')
 
 @section('title', 'My Products')
 @section('header_title', 'Product Inventory')
@@ -67,7 +67,7 @@
                             <tr class="hover:bg-gray-50/80 transition">
                                 <td class="py-3.5 px-4">
                                     <div class="flex items-center gap-3">
-                                        <img src="{{ $p->featured_image }}" class="w-12 h-12 rounded-xl object-cover border border-gray-100 shrink-0">
+                                        <img src="{{ $p->featured_image }}" referrerpolicy="no-referrer" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600&auto=format&fit=crop&q=80';" class="w-12 h-12 rounded-xl object-cover border border-gray-100 shrink-0">
                                         <div>
                                             <h4 class="font-bold text-gray-900 hover:text-emerald-600">
                                                 <a href="{{ route('products.show', $p->slug) }}" target="_blank">

@@ -1,4 +1,4 @@
-﻿@extends('layouts.admin')
+@extends('layouts.admin')
 
 @section('title', 'Product Catalog Moderation')
 @section('header_title', 'All Products')
@@ -53,7 +53,7 @@
                         <tr class="hover:bg-gray-50/80 transition">
                             <td class="py-3.5 px-4">
                                 <div class="flex items-center gap-3">
-                                    <img src="{{ $p->featured_image }}" class="w-10 h-10 rounded-lg object-cover border border-gray-100 shrink-0">
+                                    <img src="{{ $p->featured_image }}" referrerpolicy="no-referrer" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600&auto=format&fit=crop&q=80';" class="w-10 h-10 rounded-lg object-cover border border-gray-100 shrink-0">
                                     <div>
                                         <h4 class="font-bold text-gray-900 hover:text-indigo-600">
                                             <a href="{{ route('products.show', $p->slug) }}" target="_blank">
@@ -98,7 +98,7 @@
                                         </button>
                                     </form>
 
-                                    <form action="{{ route('admin.products.destroy', $p->id) }}" method="POST" onsubmit="return confirm('Permanently remove this product from the platform?');">
+                                    <form action="{{ route('admin.products.destroy', $p->id) }}" method="POST" onsubmit="return confirm('WARNING: Permanently delete &quot;{{ $p->name }}&quot;?\n\nThis will immediately remove it from both the marketplace and vendor catalog.');">
                                         @csrf
                                         @method('DELETE')
                                         <button type="submit" class="p-1 text-gray-400 hover:text-red-600" title="Delete">

@@ -1,9 +1,16 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <meta name="referrer" content="no-referrer">
     <title>@yield('title', 'Vendor Center') - BharatBazaar Seller Portal</title>
+    <!-- Favicon / Brand Logo for Browser Tab -->
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('favicon-32x32.png') }}?v={{ time() }}">
+    <link rel="icon" type="image/png" sizes="16x16" href="{{ asset('favicon-16x16.png') }}?v={{ time() }}">
+    <link rel="shortcut icon" type="image/x-icon" href="{{ asset('favicon.ico') }}?v={{ time() }}">
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('apple-touch-icon.png') }}?v={{ time() }}">
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -43,9 +50,10 @@
                 <!-- Brand / Store Info -->
                 <div class="h-16 flex items-center px-6 bg-slate-950 border-b border-slate-800 justify-between">
                     <a href="{{ route('vendor.dashboard') }}" class="flex items-center gap-2 text-white font-bold text-lg">
-                        <span class="w-8 h-8 rounded-lg bg-emerald-600 flex items-center justify-center text-white text-sm">
-                            <i class="fa-solid fa-store"></i>
-                        </span>
+                        <img src="{{ asset('build/assets/images/BharatBazzar_Logo.png') }}"
+                             alt="BharatBazaar"
+                             class="w-8 h-8 rounded-lg object-contain bg-white p-0.5"
+                             onerror="this.style.display='none';">
                         <span>Seller<span class="text-emerald-400">Portal</span></span>
                     </a>
                     <button @click="sidebarOpen = false" class="lg:hidden text-slate-400 hover:text-white">

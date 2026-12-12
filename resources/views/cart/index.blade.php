@@ -47,12 +47,16 @@
                             @foreach($group['items'] as $productId => $item)
                                 <div class="p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
                                     <div class="flex items-center gap-4 w-full sm:w-auto">
-                                        <img src="{{ $item['image'] }}" alt="{{ $item['name'] }}" class="w-20 h-20 rounded-xl object-cover border border-gray-100 shrink-0">
+                                        <img src="{{ $item['image'] }}" alt="{{ $item['name'] }}" referrerpolicy="no-referrer" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600&auto=format&fit=crop&q=80';" class="w-20 h-20 rounded-xl object-cover border border-gray-100 shrink-0">
                                         <div class="space-y-1">
                                             <h3 class="text-sm font-bold text-gray-900 hover:text-indigo-600">
                                                 <a href="{{ route('products.show', $item['slug']) }}">{{ $item['name'] }}</a>
                                             </h3>
                                             <p class="text-xs text-gray-500 font-mono">Price: ₹{{ number_format($item['price'], 2) }}</p>
+                                            <div class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200">
+                                                <i class="fa-solid fa-rotate-left text-[10px]"></i>
+                                                <span>7-Day Free Replacement Eligible</span>
+                                            </div>
                                         </div>
                                     </div>
 
@@ -143,6 +147,28 @@
                         <p class="text-amber-700 leading-relaxed">
                             Your cart contains items from <strong>{{ count($vendorGroups) }}</strong> independent vendor(s). Items will be securely dispatched directly by each store.
                         </p>
+                    </div>
+
+                    <!-- 7-Day Replacement Policy Card -->
+                    <div class="p-4 bg-emerald-50/80 border border-emerald-200 rounded-2xl text-xs space-y-2">
+                        <p class="font-bold flex items-center gap-2 text-emerald-900 text-xs">
+                            <i class="fa-solid fa-shield-halved text-emerald-600 text-sm"></i>
+                            <span>7-Day Return & Replacement Policy</span>
+                        </p>
+                        <ul class="space-y-1.5 text-[11px] text-emerald-800 leading-relaxed">
+                            <li class="flex items-start gap-1.5">
+                                <i class="fa-solid fa-circle-check text-emerald-600 text-[10px] mt-0.5 shrink-0"></i>
+                                <span><strong>7-Day Replacement Guarantee:</strong> Products can be replaced within <strong>7 days</strong> of delivery for damaged, defective, or incorrect items.</span>
+                            </li>
+                            <li class="flex items-start gap-1.5">
+                                <i class="fa-solid fa-clock-rotate-left text-amber-600 text-[10px] mt-0.5 shrink-0"></i>
+                                <span><strong>Strict Deadline:</strong> After <strong>7 days</strong> from order delivery, products cannot be replaced or returned under any circumstances.</span>
+                            </li>
+                            <li class="flex items-start gap-1.5">
+                                <i class="fa-solid fa-truck-fast text-emerald-600 text-[10px] mt-0.5 shrink-0"></i>
+                                <span><strong>Hassle-Free Process:</strong> Easy replacement requests handled directly by our verified vendors.</span>
+                            </li>
+                        </ul>
                     </div>
 
                     <a href="{{ route('checkout.index') }}" class="w-full py-3.5 px-4 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl text-xs shadow-md shadow-indigo-200 transition flex items-center justify-center gap-2">

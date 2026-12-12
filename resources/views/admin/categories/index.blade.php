@@ -51,7 +51,7 @@
                                         <a href="{{ route('admin.categories.edit', $cat->id) }}" class="p-1.5 text-gray-500 hover:text-indigo-600" title="Edit">
                                             <i class="fa-solid fa-pen-to-square"></i>
                                         </a>
-                                        <form action="{{ route('admin.categories.destroy', $cat->id) }}" method="POST" onsubmit="return confirm('Delete this category?');">
+                                        <form action="{{ route('admin.categories.destroy', $cat->id) }}" method="POST" onsubmit="return confirm('WARNING: Deleting category &quot;{{ $cat->name }}&quot; will permanently delete all {{ $cat->products_count }} product(s) in this category and all its subcategories from both the marketplace and vendor catalogs.\n\nAre you sure you want to proceed?');">
                                             @csrf
                                             @method('DELETE')
                                             <button type="submit" class="p-1.5 text-gray-400 hover:text-red-600" title="Delete">

@@ -45,11 +45,11 @@
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
                             <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1">City *</label>
-                            <input type="text" name="city" value="{{ old('city', 'New York') }}" required class="w-full text-xs rounded-xl border border-gray-300 py-2.5 px-3 focus:ring-2 focus:ring-indigo-600 focus:outline-none">
+                            <input type="text" name="city" value="{{ old('city') }}" placeholder="e.g. Mumbai, Delhi, Ahmedabad" required class="w-full text-xs rounded-xl border border-gray-300 py-2.5 px-3 focus:ring-2 focus:ring-indigo-600 focus:outline-none">
                         </div>
                         <div>
                             <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1">Pincode (6 Digits)</label>
-                            <input type="text" name="postal_code" value="{{ old('postal_code', '411045') }}" placeholder="e.g. 411045" class="w-full text-xs rounded-xl border border-gray-300 py-2.5 px-3 focus:ring-2 focus:ring-orange-500 focus:outline-none">
+                            <input type="text" name="postal_code" value="{{ old('postal_code') }}" placeholder="e.g. 411045" class="w-full text-xs rounded-xl border border-gray-300 py-2.5 px-3 focus:ring-2 focus:ring-orange-500 focus:outline-none">
                         </div>
                     </div>
 
@@ -60,49 +60,24 @@
                 </div>
 
                 <!-- Payment Method Card -->
-                <div class="bg-white p-6 rounded-2xl border border-gray-200 shadow-xs space-y-4" x-data="{ paymentMethod: 'upi' }">
+                <div class="bg-white p-6 rounded-2xl border border-gray-200 shadow-xs space-y-4" x-data="{ paymentMethod: '{{ old('payment_method', 'razorpay') }}' }">
                     <h2 class="text-base font-bold text-gray-900 flex items-center gap-2 border-b border-gray-100 pb-3">
                         <i class="fa-solid fa-credit-card text-orange-600"></i>
-                        <span>2. Choose Payment Mode</span>
+                        <span>2. Choose Payment Method</span>
                     </h2>
 
                     <div class="space-y-3">
-                        <!-- UPI -->
-                        <label class="flex items-center gap-3 p-4 rounded-xl border cursor-pointer transition" :class="paymentMethod === 'upi' ? 'border-orange-500 bg-orange-50/40 shadow-xs' : 'border-gray-200 hover:border-gray-300'">
-                            <input type="radio" name="payment_method" value="upi" x-model="paymentMethod" class="text-orange-600 focus:ring-orange-500">
+                        <!-- Razorpay Online Payment -->
+                        <label class="flex items-center gap-3 p-4 rounded-xl border cursor-pointer transition" :class="paymentMethod === 'razorpay' ? 'border-blue-600 bg-blue-50/40 shadow-xs' : 'border-gray-200 hover:border-gray-300'">
+                            <input type="radio" name="payment_method" value="razorpay" x-model="paymentMethod" class="text-blue-600 focus:ring-blue-500">
                             <div class="flex-1">
-                                <div class="flex items-center justify-between">
+                                <div class="flex items-center justify-between gap-2">
                                     <span class="block text-xs font-bold text-gray-900 flex items-center gap-1.5">
-                                        <i class="fa-solid fa-qrcode text-orange-600"></i> Instant UPI / QR (Google Pay, PhonePe, Paytm, BHIM)
+                                        <i class="fa-solid fa-shield-halved text-blue-600"></i> Razorpay Secure Checkout (UPI, Cards, NetBanking, Wallets)
                                     </span>
-                                    <span class="bg-emerald-100 text-emerald-800 text-[10px] font-bold px-2 py-0.5 rounded-full">Instant 0% Fee</span>
+                                    <span class="bg-blue-100 text-blue-800 text-[10px] font-bold px-2 py-0.5 rounded-full">Razorpay</span>
                                 </div>
-                                <span class="block text-[11px] text-gray-500 mt-0.5">Pay seamlessly from any Indian UPI app via simulated instant clearance.</span>
-                            </div>
-                        </label>
-
-                        <!-- Cards -->
-                        <label class="flex items-center gap-3 p-4 rounded-xl border cursor-pointer transition" :class="paymentMethod === 'card' ? 'border-orange-500 bg-orange-50/40 shadow-xs' : 'border-gray-200 hover:border-gray-300'">
-                            <input type="radio" name="payment_method" value="card" x-model="paymentMethod" class="text-orange-600 focus:ring-orange-500">
-                            <div class="flex-1">
-                                <div class="flex items-center justify-between">
-                                    <span class="block text-xs font-bold text-gray-900 flex items-center gap-1.5">
-                                        <i class="fa-solid fa-credit-card text-indigo-600"></i> Credit / Debit Cards & RuPay
-                                    </span>
-                                    <span class="bg-indigo-100 text-indigo-800 text-[10px] font-bold px-2 py-0.5 rounded-full">Secure 256-Bit</span>
-                                </div>
-                                <span class="block text-[11px] text-gray-500 mt-0.5">Visa, MasterCard, RuPay, Maestro processed via secure payment tokenization.</span>
-                            </div>
-                        </label>
-
-                        <!-- Net Banking -->
-                        <label class="flex items-center gap-3 p-4 rounded-xl border cursor-pointer transition" :class="paymentMethod === 'netbanking' ? 'border-orange-500 bg-orange-50/40 shadow-xs' : 'border-gray-200 hover:border-gray-300'">
-                            <input type="radio" name="payment_method" value="netbanking" x-model="paymentMethod" class="text-orange-600 focus:ring-orange-500">
-                            <div class="flex-1">
-                                <span class="block text-xs font-bold text-gray-900 flex items-center gap-1.5">
-                                    <i class="fa-solid fa-building-columns text-teal-600"></i> Net Banking (SBI, HDFC, ICICI, Axis & 50+ Banks)
-                                </span>
-                                <span class="block text-[11px] text-gray-500 mt-0.5">Direct institutional clearance from your bank account.</span>
+                                <span class="block text-[11px] text-gray-500 mt-0.5">Pay online safely via Razorpay using UPI, Credit/Debit Cards, RuPay, Net Banking, or Wallets.</span>
                             </div>
                         </label>
 
@@ -111,9 +86,9 @@
                             <input type="radio" name="payment_method" value="cod" x-model="paymentMethod" class="text-orange-600 focus:ring-orange-500">
                             <div class="flex-1">
                                 <span class="block text-xs font-bold text-gray-900 flex items-center gap-1.5">
-                                    <i class="fa-solid fa-hand-holding-dollar text-emerald-600"></i> Cash on Delivery (COD)
+                                    <i class="fa-solid fa-indian-rupee-sign text-emerald-600"></i> Cash on Delivery (COD)
                                 </span>
-                                <span class="block text-[11px] text-gray-500 mt-0.5">Pay in cash or digital UPI upon doorstep delivery.</span>
+                                <span class="block text-[11px] text-gray-500 mt-0.5">Pay in cash upon doorstep delivery.</span>
                             </div>
                         </label>
                     </div>

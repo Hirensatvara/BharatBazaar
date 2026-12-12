@@ -1,4 +1,4 @@
-﻿@extends('layouts.app')
+@extends('layouts.app')
 
 @section('title', 'My Account')
 
@@ -77,9 +77,18 @@
                                         ₹{{ number_format($o->total_amount, 2) }}
                                     </td>
                                     <td class="py-3.5 px-4">
-                                        <span class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider {{ $o->status === 'completed' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800' }}">
-                                            {{ $o->status }}
-                                        </span>
+                                        <div class="space-y-1">
+                                            <span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider {{ $o->status === 'completed' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800' }}">
+                                                {{ $o->status }}
+                                            </span>
+                                            @if($o->isEligibleForReplacement())
+                                                <div>
+                                                    <span class="inline-flex items-center gap-1 text-[10px] font-bold text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200">
+                                                        <i class="fa-solid fa-rotate-left text-[9px]"></i> 7D Replace ({{ $o->replacementDaysRemaining() }}d left)
+                                                    </span>
+                                                </div>
+                                            @endif
+                                        </div>
                                     </td>
                                     <td class="py-3.5 px-4 text-right">
                                         <a href="{{ route('customer.order', $o->order_number) }}" class="text-indigo-600 hover:text-indigo-900 font-bold">
@@ -116,7 +125,7 @@
 
                 <div>
                     <label class="block font-bold text-gray-700 uppercase tracking-wider mb-1">Contact Phone</label>
-                    <input type="text" name="phone" value="{{ old('phone', $user->phone) }}" placeholder="+1 (555) 000-0000" class="w-full rounded-xl border border-gray-300 py-2 px-3 focus:ring-2 focus:ring-indigo-600 focus:outline-none">
+                    <input type="text" name="phone" value="{{ old('phone', $user->phone) }}" maxlength="10" placeholder="10-digit mobile number" class="w-full rounded-xl border border-gray-300 py-2 px-3 focus:ring-2 focus:ring-indigo-600 focus:outline-none">
                 </div>
 
                 <div>

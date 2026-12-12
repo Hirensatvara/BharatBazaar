@@ -1,4 +1,4 @@
-﻿@extends('layouts.app')
+@extends('layouts.app')
 
 @section('title', 'BharatBazaar - India\'s Multi-Vendor Marketplace')
 
@@ -109,7 +109,7 @@
                 <div>
                     <!-- Product Image & Badge -->
                     <div class="relative bg-gray-100 aspect-square overflow-hidden">
-                        <img src="{{ $product->featured_image }}" alt="{{ $product->name }}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                        <img src="{{ $product->featured_image }}" alt="{{ $product->name }}" referrerpolicy="no-referrer" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600&auto=format&fit=crop&q=80';" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
                         @if($product->discount_percent)
                             <span class="absolute top-3 left-3 bg-red-600 text-white text-[11px] font-bold px-2 py-0.5 rounded-full shadow-sm">
                                 -{{ $product->discount_percent }}% OFF
@@ -228,7 +228,7 @@
             <div class="bg-white rounded-2xl border border-gray-200 overflow-hidden hover:shadow-lg transition flex flex-col justify-between group">
                 <div>
                     <div class="relative bg-gray-100 aspect-square overflow-hidden">
-                        <img src="{{ $product->featured_image }}" alt="{{ $product->name }}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                        <img src="{{ $product->featured_image }}" alt="{{ $product->name }}" referrerpolicy="no-referrer" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600&auto=format&fit=crop&q=80';" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
                         @if($product->vendor)
                             <a href="{{ route('vendor.store', $product->vendor->slug) }}" class="absolute bottom-3 left-3 bg-white/95 backdrop-blur text-gray-800 text-[11px] font-semibold px-2.5 py-1 rounded-full shadow-sm flex items-center gap-1.5">
                                 <i class="fa-solid fa-store text-emerald-600 text-[10px]"></i>

@@ -1,4 +1,4 @@
-﻿@extends('layouts.vendor')
+@extends('layouts.vendor')
 
 @section('title', 'Order #' . $vendorOrder->order->order_number)
 @section('header_title', 'Fulfillment Management')
@@ -11,15 +11,23 @@
             <span>Back to Orders</span>
         </a>
 
-        <span class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider {{ match($vendorOrder->status) {
-            'delivered' => 'bg-emerald-100 text-emerald-800',
-            'shipped' => 'bg-blue-100 text-blue-800',
-            'processing' => 'bg-indigo-100 text-indigo-800',
-            'cancelled' => 'bg-red-100 text-red-800',
-            default => 'bg-amber-100 text-amber-800',
-        } }}">
-            Current Status: {{ ucfirst($vendorOrder->status) }}
-        </span>
+        <div class="flex items-center gap-3">
+            <a href="{{ route('order.invoice', $vendorOrder->order->order_number) }}" target="_blank"
+               class="px-3.5 py-1 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-bold rounded-xl text-xs transition border border-emerald-200 flex items-center gap-1.5 shadow-xs">
+                <i class="fa-solid fa-file-invoice text-xs"></i>
+                <span>Customer Tax Invoice / Bill</span>
+            </a>
+
+            <span class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider {{ match($vendorOrder->status) {
+                'delivered' => 'bg-emerald-100 text-emerald-800',
+                'shipped' => 'bg-blue-100 text-blue-800',
+                'processing' => 'bg-indigo-100 text-indigo-800',
+                'cancelled' => 'bg-red-100 text-red-800',
+                default => 'bg-amber-100 text-amber-800',
+            } }}">
+                Current Status: {{ ucfirst($vendorOrder->status) }}
+            </span>
+        </div>
     </div>
 
     <!-- Fulfillment Status Update Card -->
@@ -103,6 +111,54 @@
         </div>
     </div>
 
+    <!-- Payment Gateway & Settlement Status -->
+    <div class="bg-white p-6 rounded-2xl border border-gray-200 shadow-xs space-y-3">
+        <div class="flex items-center justify-between border-b border-gray-100 pb-3">
+            <h3 class="text-base font-bold text-gray-900 flex items-center gap-2">
+                <i class="fa-solid fa-credit-card text-emerald-600"></i>
+                <span>Payment Gateway Settlement Details</span>
+            </h3>
+            <span class="px-2.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider {{ $vendorOrder->order->payment_status === 'paid' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800' }}">
+                {{ $vendorOrder->order->payment_status === 'paid' ? 'Paid & Escrowed' : 'Cash On Delivery / Pending' }}
+            </span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
+            <div class="p-3 bg-gray-50 rounded-xl border border-gray-100">
+                <span class="text-gray-400 block font-bold uppercase text-[10px] mb-1">Gateway & Method</span>
+                <span class="font-bold text-gray-800 flex items-center gap-1.5">
+                    @if(strtolower($vendorOrder->order->payment_method ?? '') === 'cod' || strtolower($vendorOrder->order->payment_gateway ?? '') === 'cod')
+                        <i class="fa-solid fa-truck text-amber-600"></i> Cash on Delivery (COD)
+                    @else
+                        <i class="fa-solid fa-shield-halved text-blue-600"></i> Razorpay Payment Gateway
+                    @endif
+                </span>
+            </div>
+
+            <div class="p-3 bg-gray-50 rounded-xl border border-gray-100">
+                <span class="text-gray-400 block font-bold uppercase text-[10px] mb-1">Gateway Reference</span>
+                <span class="font-mono font-bold text-gray-800 block truncate" title="{{ $vendorOrder->order->payment_id }}">
+                    {{ $vendorOrder->order->payment_id ?: 'Pending Clearance' }}
+                </span>
+            </div>
+
+            <div class="p-3 bg-gray-50 rounded-xl border border-gray-100">
+                <span class="text-gray-400 block font-bold uppercase text-[10px] mb-1">Payout Clearance</span>
+                <span class="font-medium text-gray-700 block">
+                    @if($vendorOrder->order->payment_status === 'paid')
+                        <span class="text-emerald-700 font-bold flex items-center gap-1">
+                            <i class="fa-solid fa-shield-check"></i> Funds Secured by Platform
+                        </span>
+                    @else
+                        <span class="text-amber-700 font-bold flex items-center gap-1">
+                            <i class="fa-solid fa-triangle-exclamation"></i> Collect on Delivery
+                        </span>
+                    @endif
+                </span>
+            </div>
+        </div>
+    </div>
+
     <!-- Customer Shipping Info -->
     <div class="bg-white p-6 rounded-2xl border border-gray-200 shadow-xs">
         <h3 class="text-base font-bold text-gray-900 border-b border-gray-100 pb-3 mb-4">Customer Delivery Destination</h3>
@@ -127,6 +183,82 @@
                 </div>
             @endif
         </div>
+    </div>
+
+    <!-- 7-Day Replacement Requests & Policy Section -->
+    <div class="bg-white p-6 rounded-2xl border border-gray-200 shadow-xs space-y-4">
+        <div class="flex items-center justify-between border-b border-gray-100 pb-3">
+            <h3 class="text-base font-bold text-gray-900 flex items-center gap-2">
+                <i class="fa-solid fa-rotate-left text-emerald-600"></i>
+                <span>7-Day Replacement Management</span>
+            </h3>
+            <span class="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider {{ $vendorOrder->isEligibleForReplacement() ? 'bg-emerald-100 text-emerald-800' : 'bg-gray-100 text-gray-600' }}">
+                {{ $vendorOrder->isEligibleForReplacement() ? 'Window Open (' . $vendorOrder->replacementDaysRemaining() . ' days left)' : 'Window Expired (> 7 Days)' }}
+            </span>
+        </div>
+
+        @if($vendorOrder->replacements->isEmpty())
+            <div class="p-4 bg-gray-50 rounded-xl border border-gray-200 text-xs text-gray-500 flex items-center justify-between">
+                <span>No replacement requests have been submitted for this order.</span>
+                <span class="text-[11px] font-semibold text-gray-400">Policy: 7 Days Max</span>
+            </div>
+        @else
+            <div class="space-y-4">
+                @foreach($vendorOrder->replacements as $rep)
+                    <div class="p-4 rounded-xl border border-gray-200 bg-slate-50 space-y-3 text-xs">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-gray-200/60 pb-2">
+                            <div>
+                                <span class="font-bold text-gray-900 text-sm">{{ $rep->orderItem->product_name ?? 'Ordered Product' }}</span>
+                                <span class="text-gray-400 block text-[11px]">Requested on {{ $rep->created_at->format('M d, Y - h:i A') }}</span>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-lg text-xs font-bold uppercase {{ match($rep->status) {
+                                'approved' => 'bg-emerald-100 text-emerald-800',
+                                'completed' => 'bg-blue-100 text-blue-800',
+                                'rejected' => 'bg-red-100 text-red-800',
+                                default => 'bg-amber-100 text-amber-800',
+                            } }}">
+                                Status: {{ ucfirst($rep->status) }}
+                            </span>
+                        </div>
+
+                        <div>
+                            <span class="font-bold text-gray-700">Reason:</span>
+                            <span class="text-gray-800">{{ $rep->reason }}</span>
+                        </div>
+
+                        <div>
+                            <span class="font-bold text-gray-700">Customer Explanation:</span>
+                            <p class="text-gray-600 italic bg-white p-2.5 rounded-lg border border-gray-200 mt-1">"{{ $rep->details }}"</p>
+                        </div>
+
+                        <!-- Vendor Update Replacement Form -->
+                        <form action="{{ route('vendor.replacements.status', $rep->id) }}" method="POST" class="pt-2 border-t border-gray-200 space-y-2">
+                            @csrf
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
+                                <div>
+                                    <label class="block text-[11px] font-bold text-gray-700 uppercase mb-1">Update Status</label>
+                                    <select name="status" class="w-full text-xs rounded-xl border border-gray-300 py-2 px-3 focus:ring-2 focus:ring-emerald-500 bg-white font-bold">
+                                        <option value="pending" {{ $rep->status === 'pending' ? 'selected' : '' }}>⏳ Pending Review</option>
+                                        <option value="approved" {{ $rep->status === 'approved' ? 'selected' : '' }}>✅ Approve Replacement</option>
+                                        <option value="completed" {{ $rep->status === 'completed' ? 'selected' : '' }}>🎉 Replacement Shipped & Completed</option>
+                                        <option value="rejected" {{ $rep->status === 'rejected' ? 'selected' : '' }}>❌ Reject Request</option>
+                                    </select>
+                                </div>
+                                <div class="sm:col-span-2">
+                                    <label class="block text-[11px] font-bold text-gray-700 uppercase mb-1">Seller Response / Notes for Buyer</label>
+                                    <input type="text" name="vendor_note" value="{{ old('vendor_note', $rep->vendor_note) }}" placeholder="e.g. Approved. We will ship a new replacement unit via BlueDart..." class="w-full text-xs rounded-xl border border-gray-300 py-2 px-3 focus:ring-2 focus:ring-emerald-500">
+                                </div>
+                            </div>
+                            <div class="flex justify-end pt-1">
+                                <button type="submit" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-xs shadow-xs transition">
+                                    Save Replacement Status
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                @endforeach
+            </div>
+        @endif
     </div>
 </div>
 @endsection

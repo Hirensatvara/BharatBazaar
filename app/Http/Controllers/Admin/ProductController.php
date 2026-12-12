@@ -45,9 +45,12 @@ class ProductController extends Controller
 
     public function destroy($id)
     {
-        $product = Product::findOrFail($id);
+        $product = Product::with('vendor')->findOrFail($id);
+        $name = $product->name;
+        $vendorName = $product->vendor->store_name ?? 'Vendor';
+
         $product->delete();
 
-        return back()->with('success', 'Product deleted from platform.');
+        return back()->with('success', "Product '{$name}' (from {$vendorName}) was permanently deleted from the marketplace and vendor catalog.");
     }
 }

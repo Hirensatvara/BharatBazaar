@@ -5,9 +5,19 @@ namespace App\Http\Controllers;
 use App\Models\Category;
 use App\Models\Product;
 use App\Models\VendorProfile;
+use Illuminate\Support\Facades\Auth;
 
 class HomeController extends Controller
 {
+    public function landing()
+    {
+        if (Auth::check()) {
+            return $this->index();
+        }
+
+        return redirect()->route('login');
+    }
+
     public function index()
     {
         $featuredCategories = Category::active()

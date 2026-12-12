@@ -30,6 +30,26 @@ class Category extends Model
         ];
     }
 
+    /**
+     * The "booted" method of the model.
+     * Ensure all child categories and associated products are cleanly deleted
+     * from both marketplaces and vendor portals when a category is removed.
+     */
+    protected static function booted(): void
+    {
+        static::deleting(function (Category $category) {
+            // Delete all products directly associated with this category
+            foreach ($category->products as $product) {
+                $product->delete();
+            }
+
+            // Delete all subcategories (recursively cascades to their products)
+            foreach ($category->children as $child) {
+                $child->delete();
+            }
+        });
+    }
+
     public function parent(): BelongsTo
     {
         return $this->belongsTo(Category::class, 'parent_id');

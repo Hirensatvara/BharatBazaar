@@ -1,4 +1,4 @@
-﻿@extends('layouts.app')
+@extends('layouts.app')
 
 @section('title', 'Browse Catalog')
 
@@ -83,7 +83,7 @@
 
                     <!-- Price Range Filter -->
                     <div>
-                        <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">Price ($)</label>
+                        <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">Price (₹)</label>
                         <div class="grid grid-cols-2 gap-2">
                             <input type="number" name="min_price" value="{{ request('min_price') }}" placeholder="Min" class="w-full text-xs rounded-xl border border-gray-300 py-2 px-3 focus:ring-2 focus:ring-indigo-600 focus:outline-none">
                             <input type="number" name="max_price" value="{{ request('max_price') }}" placeholder="Max" class="w-full text-xs rounded-xl border border-gray-300 py-2 px-3 focus:ring-2 focus:ring-indigo-600 focus:outline-none">
@@ -116,7 +116,7 @@
                         <div class="bg-white rounded-2xl border border-gray-200 overflow-hidden hover:shadow-lg transition flex flex-col justify-between group">
                             <div>
                                 <div class="relative bg-gray-100 aspect-square overflow-hidden">
-                                    <img src="{{ $product->featured_image }}" alt="{{ $product->name }}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                                    <img src="{{ $product->featured_image }}" alt="{{ $product->name }}" referrerpolicy="no-referrer" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600&auto=format&fit=crop&q=80';" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
                                     @if($product->discount_percent)
                                         <span class="absolute top-3 left-3 bg-red-600 text-white text-[11px] font-bold px-2 py-0.5 rounded-full shadow-sm">
                                             -{{ $product->discount_percent }}%
@@ -148,7 +148,14 @@
                                     </div>
                                     <div class="text-[11px] text-gray-500">
                                         @if($product->stock > 0)
-                                            <span class="text-emerald-600 font-medium"><i class="fa-solid fa-circle-check text-[9px] mr-1"></i>In Stock ({{ $product->stock }})</span>
+                                            <span class="text-emerald-600 font-medium">
+                                                <i class="fa-solid fa-circle-check text-[9px] mr-1"></i>
+                                                @if($product->canViewStockDetails())
+                                                    In Stock ({{ $product->stock }})
+                                                @else
+                                                    In Stock
+                                                @endif
+                                            </span>
                                         @else
                                             <span class="text-red-500 font-medium"><i class="fa-solid fa-circle-xmark text-[9px] mr-1"></i>Out of Stock</span>
                                         @endif

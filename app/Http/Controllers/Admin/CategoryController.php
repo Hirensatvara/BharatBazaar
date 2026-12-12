@@ -78,9 +78,28 @@ class CategoryController extends Controller
 
     public function destroy($id)
     {
-        $category = Category::findOrFail($id);
-        $category->delete();
+        $category = Category::with('children')->findOrFail($id);
+        $categoryName = $category->name;
 
-        return redirect()->route('admin.categories.index')->with('success', 'Category deleted successfully.');
+        // Collect all category IDs (parent + all child subcategories)
+        $childIds = $category->children()->pluck('id')->toArray();
+        $allCategoryIds = array_merge([$category->id], $childIds);
+
+        // Count products that will be cascade deleted
+        $productsCount = \App\Models\Product::whereIn('category_id', $allCategoryIds)->count();
+        $subcategoriesCount = count($childIds);
+
+        \Illuminate\Support\Facades\DB::transaction(function () use ($category) {
+            $category->delete();
+        });
+
+        $msg = "Category '{$categoryName}' deleted successfully.";
+        if ($productsCount > 0) {
+            $msg .= " Automatically deleted {$productsCount} associated product(s)" .
+                    ($subcategoriesCount > 0 ? " across {$subcategoriesCount} subcategor(ies)" : "") .
+                    " from both the marketplace and vendor portals.";
+        }
+
+        return redirect()->route('admin.categories.index')->with('success', $msg);
     }
 }

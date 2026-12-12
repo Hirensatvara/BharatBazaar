@@ -47,4 +47,23 @@ class VendorOrder extends Model
     {
         return $this->hasMany(OrderItem::class, 'vendor_order_id');
     }
+
+    public function replacements(): HasMany
+    {
+        return $this->hasMany(OrderReplacement::class);
+    }
+
+    public function isEligibleForReplacement(): bool
+    {
+        if ($this->status === 'cancelled') {
+            return false;
+        }
+
+        return $this->order ? $this->order->isEligibleForReplacement() : now()->diffInDays($this->created_at) <= 7;
+    }
+
+    public function replacementDaysRemaining(): int
+    {
+        return $this->order ? $this->order->replacementDaysRemaining() : max(0, 7 - now()->diffInDays($this->created_at));
+    }
 }

@@ -1,4 +1,4 @@
-﻿
+
 @extends('layouts.admin')
 
 @section('title', 'Platform Dashboard')
@@ -13,7 +13,7 @@
             <div class="flex items-center justify-between text-gray-500 mb-2">
                 <span class="text-xs font-bold uppercase tracking-wider">Platform Earnings</span>
                 <div class="w-8 h-8 rounded-lg bg-indigo-100 text-indigo-700 flex items-center justify-center text-sm">
-                    <i class="fa-solid fa-sack-dollar"></i>
+                    <i class="fa-solid fa-indian-rupee-sign"></i>
                 </div>
             </div>
             <div class="text-2xl font-black text-indigo-600 font-mono">₹{{ number_format($totalCommissionEarned, 2) }}</div>

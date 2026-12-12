@@ -1,4 +1,4 @@
-﻿@extends('layouts.app')
+@extends('layouts.app')
 
 @section('title', 'Order Placed Successfully')
 
@@ -23,6 +23,42 @@
             <span>Date: <strong>{{ $order->created_at->format('M d, Y') }}</strong></span>
             <span class="text-gray-300">|</span>
             <span>Total: <strong class="font-mono text-indigo-600 text-sm">₹{{ number_format($order->total_amount, 2) }}</strong></span>
+        </div>
+
+        <!-- Real-Time Gateway Payment Receipt -->
+        <div class="mt-6 max-w-lg mx-auto p-4 bg-emerald-50/70 border border-emerald-200 rounded-2xl text-left text-xs space-y-2">
+            <div class="flex items-center justify-between border-b border-emerald-200/80 pb-2">
+                <span class="font-bold text-emerald-950 flex items-center gap-1.5">
+                    <i class="fa-solid fa-circle-check text-emerald-600"></i>
+                    <span>Real-Time Payment Gateway Receipt</span>
+                </span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase {{ $order->payment_status === 'paid' ? 'bg-emerald-600 text-white' : 'bg-amber-100 text-amber-800' }}">
+                    {{ $order->payment_status === 'paid' ? 'Paid & Cleared' : 'Payment: ' . ucfirst($order->payment_status) }}
+                </span>
+            </div>
+            <div class="grid grid-cols-2 gap-2 text-[11px] font-mono text-emerald-900">
+                <div>
+                    <span class="text-emerald-700 block text-[10px] uppercase font-sans font-semibold">Payment ID / Ref</span>
+                    <strong class="text-xs">{{ $order->payment_id ?? $order->transactions->first()?->gateway_payment_id ?? 'COD-CASH' }}</strong>
+                </div>
+                <div>
+                    <span class="text-emerald-700 block text-[10px] uppercase font-sans font-semibold">Gateway / Mode</span>
+                    <strong class="text-xs">
+                        {{ $order->payment_method === 'cod' ? 'CASH ON DELIVERY (COD)' : 'RAZORPAY (' . strtoupper(str_replace('_', ' ', $order->payment_method)) . ')' }}
+                    </strong>
+                </div>
+            </div>
+
+            <div class="mt-3 pt-3 border-t border-emerald-200/80 flex flex-col sm:flex-row items-center justify-between gap-3">
+                <div class="text-[11px] text-emerald-900 font-medium">
+                    Invoice: <strong class="font-mono">{{ $order->invoice_number }}</strong>
+                </div>
+                <a href="{{ route('order.invoice', $order->order_number) }}"
+                   class="w-full sm:w-auto px-4 py-2 bg-emerald-700 hover:bg-emerald-800 text-white font-bold rounded-xl text-xs transition shadow-xs flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-file-invoice"></i>
+                    <span>View & Print Product Bill</span>
+                </a>
+            </div>
         </div>
     </div>
 

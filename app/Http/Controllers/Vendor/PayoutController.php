@@ -23,7 +23,7 @@ class PayoutController extends Controller
 
         $request->validate([
             'amount' => 'required|numeric|min:10|max:' . $vendor->balance,
-            'payout_method' => 'required|in:bank_transfer,paypal,upi',
+            'payout_method' => 'required|in:bank_transfer,razorpay',
             'payout_details' => 'required|string|max:500',
         ]);
 

@@ -1,9 +1,16 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <meta name="referrer" content="no-referrer">
     <title>@yield('title', 'Admin Panel') - BharatBazaar Platform Management</title>
+    <!-- Favicon / Brand Logo for Browser Tab -->
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('favicon-32x32.png') }}?v={{ time() }}">
+    <link rel="icon" type="image/png" sizes="16x16" href="{{ asset('favicon-16x16.png') }}?v={{ time() }}">
+    <link rel="shortcut icon" type="image/x-icon" href="{{ asset('favicon.ico') }}?v={{ time() }}">
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('apple-touch-icon.png') }}?v={{ time() }}">
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -39,9 +46,10 @@
                 <!-- Brand -->
                 <div class="h-16 flex items-center px-6 bg-gray-950 border-b border-gray-800 justify-between">
                     <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-2 text-white font-bold text-lg">
-                        <span class="w-8 h-8 rounded-lg bg-indigo-600 flex items-center justify-center text-white text-sm shadow-md">
-                            <i class="fa-solid fa-shield-halved"></i>
-                        </span>
+                        <img src="{{ asset('build/assets/images/BharatBazzar_Logo.png') }}"
+                             alt="BharatBazaar"
+                             class="w-8 h-8 rounded-lg object-contain bg-white p-0.5"
+                             onerror="this.style.display='none';">
                         <span>Admin<span class="text-indigo-400">Control</span></span>
                     </a>
                     <button @click="sidebarOpen = false" class="lg:hidden text-gray-400 hover:text-white">
@@ -81,8 +89,13 @@
                     </a>
 
                     <a href="{{ route('admin.payouts.index') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-lg {{ request()->routeIs('admin.payouts.*') ? 'bg-indigo-600 text-white' : 'text-gray-300 hover:bg-gray-800 hover:text-white' }} transition">
-                        <i class="fa-solid fa-hand-holding-dollar w-5 text-center"></i>
+                        <i class="fa-solid fa-indian-rupee-sign w-5 text-center"></i>
                         <span>Payout Requests</span>
+                    </a>
+
+                    <a href="{{ route('admin.payments.index') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-lg {{ request()->routeIs('admin.payments.*') ? 'bg-indigo-600 text-white' : 'text-gray-300 hover:bg-gray-800 hover:text-white' }} transition">
+                        <i class="fa-solid fa-credit-card w-5 text-center"></i>
+                        <span>Payment Gateway</span>
                     </a>
                 </nav>
             </div>
@@ -155,6 +168,20 @@
                         <button type="button" onclick="this.parentElement.remove()" class="text-red-500 hover:text-red-800">
                             <i class="fa-solid fa-xmark"></i>
                         </button>
+                    </div>
+                @endif
+
+                @if(isset($errors) && $errors->any())
+                    <div class="p-4 mb-4 text-sm text-red-800 rounded-xl bg-red-50 border border-red-200">
+                        <div class="flex items-center mb-1 font-bold">
+                            <i class="fa-solid fa-triangle-exclamation text-red-600 mr-2 text-lg"></i>
+                            <span>Please resolve the following issues:</span>
+                        </div>
+                        <ul class="list-disc list-inside text-xs space-y-1 ml-6 text-red-700">
+                            @foreach($errors->all() as $err)
+                                <li>{{ $err }}</li>
+                            @endforeach
+                        </ul>
                     </div>
                 @endif
             </div>

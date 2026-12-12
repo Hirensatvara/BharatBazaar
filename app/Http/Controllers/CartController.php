@@ -10,6 +10,16 @@ class CartController extends Controller
     public function index()
     {
         $cart = session()->get('cart', []);
+
+        // Automatically purge any products that were deleted by admin or vendor
+        if (!empty($cart)) {
+            $existingProductIds = Product::whereIn('id', array_keys($cart))->pluck('id')->toArray();
+            $filteredCart = array_intersect_key($cart, array_flip($existingProductIds));
+            if (count($filteredCart) !== count($cart)) {
+                $cart = $filteredCart;
+                session()->put('cart', $cart);
+            }
+        }
         
         // Group items by vendor
         $vendorGroups = [];

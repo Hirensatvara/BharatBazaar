@@ -4,13 +4,14 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Order;
+use App\Models\OrderReplacement;
 use Illuminate\Http\Request;
 
 class OrderController extends Controller
 {
     public function index(Request $request)
     {
-        $query = Order::with(['user', 'vendorOrders.vendor']);
+        $query = Order::with(['user', 'vendorOrders.vendor', 'replacements']);
 
         if ($request->filled('status')) {
             $query->where('status', $request->status);
@@ -31,7 +32,7 @@ class OrderController extends Controller
 
     public function show($id)
     {
-        $order = Order::with(['user', 'vendorOrders.vendor', 'vendorOrders.orderItems.product'])
+        $order = Order::with(['user', 'vendorOrders.vendor', 'vendorOrders.orderItems.product', 'replacements.orderItem', 'replacements.vendor'])
             ->findOrFail($id);
 
         return view('admin.orders.show', compact('order'));
@@ -51,5 +52,21 @@ class OrderController extends Controller
         ]);
 
         return back()->with('success', 'Order status updated successfully.');
+    }
+
+    public function updateReplacementStatus(Request $request, $id)
+    {
+        $replacement = OrderReplacement::findOrFail($id);
+        $request->validate([
+            'status' => 'required|in:pending,approved,rejected,completed',
+            'admin_note' => 'nullable|string|max:1000',
+        ]);
+
+        $replacement->update([
+            'status' => $request->status,
+            'admin_note' => $request->admin_note,
+        ]);
+
+        return back()->with('success', 'Replacement request updated to ' . ucfirst($request->status));
     }
 }

@@ -5,6 +5,8 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class OrderItem extends Model
 {
@@ -47,8 +49,31 @@ class OrderItem extends Model
         return $this->belongsTo(VendorProfile::class, 'vendor_id');
     }
 
+    public function vendorProfile(): BelongsTo
+    {
+        return $this->belongsTo(VendorProfile::class, 'vendor_id');
+    }
+
     public function product(): BelongsTo
     {
         return $this->belongsTo(Product::class);
+    }
+
+    public function replacements(): HasMany
+    {
+        return $this->hasMany(OrderReplacement::class);
+    }
+
+    public function latestReplacement()
+    {
+        return $this->hasOne(OrderReplacement::class)->latestOfMany();
+    }
+
+    public function getProductImageAttribute($value): ?string
+    {
+        if (empty($value)) {
+            return null;
+        }
+        return Product::resolveImageUrl($value);
     }
 }

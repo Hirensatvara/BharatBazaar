@@ -1,4 +1,4 @@
-﻿@extends('layouts.vendor')
+@extends('layouts.vendor')
 
 @section('title', 'Earnings & Payouts')
 @section('header_title', 'Payouts & Balance')
@@ -31,13 +31,13 @@
             @if($vendor->balance < 10)
                 <div class="p-4 bg-gray-50 border border-gray-200 rounded-xl text-xs text-gray-600">
                     <i class="fa-solid fa-circle-info text-indigo-600 mr-1.5"></i>
-                    Minimum withdrawal threshold is <strong>$10.00</strong>. Your balance is currently ₹{{ number_format($vendor->balance, 2) }}.
+                    Minimum withdrawal threshold is <strong>₹10.00</strong>. Your balance is currently ₹{{ number_format($vendor->balance, 2) }}.
                 </div>
             @else
                 <form action="{{ route('vendor.payouts.store') }}" method="POST" class="space-y-4 text-xs">
                     @csrf
                     <div>
-                        <label class="block font-bold text-gray-700 uppercase tracking-wider mb-1">Withdrawal Amount ($) *</label>
+                        <label class="block font-bold text-gray-700 uppercase tracking-wider mb-1">Withdrawal Amount (₹) *</label>
                         <input type="number" step="0.01" name="amount" min="10" max="{{ $vendor->balance }}" value="{{ old('amount', $vendor->balance) }}" required class="w-full rounded-xl border border-gray-300 py-2.5 px-3 focus:ring-2 focus:ring-emerald-500 focus:outline-none font-mono text-sm font-bold">
                         <span class="text-[11px] text-gray-400 mt-1 block">Max eligible: ₹{{ number_format($vendor->balance, 2) }}</span>
                     </div>
@@ -45,15 +45,14 @@
                     <div>
                         <label class="block font-bold text-gray-700 uppercase tracking-wider mb-1">Payout Method *</label>
                         <select name="payout_method" required class="w-full rounded-xl border border-gray-300 py-2.5 px-3 focus:ring-2 focus:ring-emerald-500 focus:outline-none bg-white">
-                            <option value="bank_transfer">Direct Bank Transfer (ACH / Wire)</option>
-                            <option value="paypal">PayPal</option>
-                            <option value="upi">UPI / Instant Transfer</option>
+                            <option value="bank_transfer">Direct Bank Transfer (IMPS / NEFT / RTGS)</option>
+                            <option value="razorpay">Razorpay Payouts (UPI / Instant Transfer)</option>
                         </select>
                     </div>
 
                     <div>
                         <label class="block font-bold text-gray-700 uppercase tracking-wider mb-1">Account & Routing Details *</label>
-                        <textarea name="payout_details" rows="3" required placeholder="Bank Name, Routing Number, Account Number OR PayPal Email..." class="w-full rounded-xl border border-gray-300 py-2.5 px-3 focus:ring-2 focus:ring-emerald-500 focus:outline-none">{{ old('payout_details') }}</textarea>
+                        <textarea name="payout_details" rows="3" required placeholder="Bank Name, Account Number & IFSC Code OR Razorpay UPI ID / Account..." class="w-full rounded-xl border border-gray-300 py-2.5 px-3 focus:ring-2 focus:ring-emerald-500 focus:outline-none">{{ old('payout_details') }}</textarea>
                     </div>
 
                     <button type="submit" class="w-full py-3 px-4 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow transition">

@@ -35,4 +35,13 @@ return [
         ],
     ],
 
+    'razorpay' => [
+        'key_id'         => env('RAZORPAY_KEY_ID', ''),
+        'key_secret'     => env('RAZORPAY_KEY_SECRET', ''),
+        'webhook_secret' => env('RAZORPAY_WEBHOOK_SECRET', ''),
+        'merchant_name'  => env('RAZORPAY_MERCHANT_NAME', env('APP_NAME', 'BharatBazaar')),
+        'currency'       => env('RAZORPAY_CURRENCY', 'INR'),
+        'mode'           => env('RAZORPAY_MODE', 'test'),
+    ],
+
 ];

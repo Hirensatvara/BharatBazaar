@@ -1,4 +1,4 @@
-﻿@extends('layouts.app')
+@extends('layouts.app')
 
 @section('title', $product->name)
 
@@ -22,7 +22,7 @@
         <!-- Image Gallery (5 cols) -->
         <div class="lg:col-span-5 space-y-4">
             <div class="aspect-square bg-gray-50 rounded-2xl overflow-hidden border border-gray-100 flex items-center justify-center relative">
-                <img :src="currentImage" alt="{{ $product->name }}" class="w-full h-full object-cover">
+                <img :src="currentImage" alt="{{ $product->name }}" referrerpolicy="no-referrer" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600&auto=format&fit=crop&q=80';" class="w-full h-full object-cover">
                 @if($product->discount_percent)
                     <span class="absolute top-4 left-4 bg-red-600 text-white text-xs font-bold px-2.5 py-1 rounded-full shadow-md">
                         -{{ $product->discount_percent }}% OFF
@@ -33,11 +33,11 @@
             @if($product->gallery_images && count($product->gallery_images) > 0)
                 <div class="flex gap-3 overflow-x-auto pb-2">
                     <button type="button" @click="currentImage = '{{ $product->featured_image }}'" class="w-16 h-16 rounded-xl border-2 overflow-hidden shrink-0" :class="currentImage === '{{ $product->featured_image }}' ? 'border-indigo-600' : 'border-gray-200'">
-                        <img src="{{ $product->featured_image }}" class="w-full h-full object-cover">
+                        <img src="{{ $product->featured_image }}" referrerpolicy="no-referrer" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600&auto=format&fit=crop&q=80';" class="w-full h-full object-cover">
                     </button>
                     @foreach($product->gallery_images as $img)
                         <button type="button" @click="currentImage = '{{ $img }}'" class="w-16 h-16 rounded-xl border-2 overflow-hidden shrink-0" :class="currentImage === '{{ $img }}' ? 'border-indigo-600' : 'border-gray-200'">
-                            <img src="{{ $img }}" class="w-full h-full object-cover">
+                            <img src="{{ $img }}" referrerpolicy="no-referrer" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600&auto=format&fit=crop&q=80';" class="w-full h-full object-cover">
                         </button>
                     @endforeach
                 </div>
@@ -98,7 +98,11 @@
                     @if($product->stock > 0)
                         <div class="inline-flex items-center gap-2 text-xs font-semibold text-emerald-700 bg-emerald-50 px-3 py-1.5 rounded-full border border-emerald-200">
                             <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                            <span>In Stock ({{ $product->stock }} units ready to ship)</span>
+                            @if($product->canViewStockDetails())
+                                <span>In Stock ({{ $product->stock }} units ready to ship)</span>
+                            @else
+                                <span>In Stock</span>
+                            @endif
                         </div>
                     @else
                         <div class="inline-flex items-center gap-2 text-xs font-semibold text-red-700 bg-red-50 px-3 py-1.5 rounded-full border border-red-200">
@@ -135,6 +139,37 @@
                     </div>
                 </form>
 
+                <!-- 7-Day Replacement Policy & Buyer Trust Banner -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 p-4 rounded-2xl bg-indigo-50/50 border border-indigo-100">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-rotate-left text-sm"></i>
+                        </div>
+                        <div>
+                            <h5 class="text-xs font-bold text-gray-900">7-Day Replacement</h5>
+                            <p class="text-[10px] text-gray-500">Eligible within 7 days of delivery</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-9 h-9 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-truck-fast text-sm"></i>
+                        </div>
+                        <div>
+                            <h5 class="text-xs font-bold text-gray-900">Pan-India Delivery</h5>
+                            <p class="text-[10px] text-gray-500">Speedy & tracked seller delivery</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-shield-halved text-sm"></i>
+                        </div>
+                        <div>
+                            <h5 class="text-xs font-bold text-gray-900">BharatBazaar Assured</h5>
+                            <p class="text-[10px] text-gray-500">100% verified genuine products</p>
+                        </div>
+                    </div>
+                </div>
+
                 <!-- Vendor Seller Box -->
                 @if($product->vendor)
                     <div class="mt-6 p-4 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-center justify-between gap-4">
@@ -166,6 +201,23 @@
         <h2 class="text-lg font-bold text-gray-900 border-b border-gray-100 pb-4 mb-6">Product Description & Details</h2>
         <div class="prose prose-indigo max-w-none text-sm text-gray-600 leading-relaxed space-y-4">
             {!! nl2br(e($product->description ?? $product->short_description)) !!}
+        </div>
+
+        <!-- 7-Day Return & Replacement Policy Notice -->
+        <div class="mt-8 p-5 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div class="space-y-1">
+                <h4 class="text-xs font-bold text-gray-900 uppercase tracking-wider flex items-center gap-2">
+                    <i class="fa-solid fa-rotate-left text-emerald-600"></i>
+                    <span>BharatBazaar 7-Day Replacement Policy</span>
+                </h4>
+                <p class="text-xs text-gray-600 leading-relaxed">
+                    This item is eligible for replacement within <strong>7 days</strong> of delivery if received damaged, defective, or not as described.
+                    <span class="text-red-600 font-semibold block sm:inline mt-0.5">Note: Replacement requests cannot be submitted after 7 days.</span>
+                </p>
+            </div>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-100 text-emerald-800 text-xs font-bold shrink-0">
+                <i class="fa-solid fa-circle-check"></i> 7 Days Assured
+            </span>
         </div>
     </div>
 

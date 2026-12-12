@@ -1,4 +1,4 @@
-﻿@extends('layouts.vendor')
+@extends('layouts.vendor')
 
 @section('title', 'Incoming Orders')
 @section('header_title', 'Customer Orders')
@@ -57,8 +57,21 @@
                     <tbody class="divide-y divide-gray-100">
                         @foreach($orders as $o)
                             <tr class="hover:bg-gray-50/80 transition">
-                                <td class="py-3.5 px-4 font-mono font-bold text-indigo-600">
-                                    {{ $o->order->order_number }}
+                                <td class="py-3.5 px-4">
+                                    <div class="font-mono font-bold text-indigo-600">
+                                        {{ $o->order->order_number }}
+                                    </div>
+                                    <div class="text-[10px] mt-0.5">
+                                        @if($o->order->payment_status === 'paid')
+                                            <span class="text-emerald-700 font-bold inline-flex items-center gap-1">
+                                                <i class="fa-solid fa-circle-check text-[9px]"></i> Paid ({{ strtoupper($o->order->payment_gateway ?? 'Online') }})
+                                            </span>
+                                        @else
+                                            <span class="text-amber-700 font-medium inline-flex items-center gap-1">
+                                                <i class="fa-solid fa-clock text-[9px]"></i> {{ strtoupper($o->order->payment_method) }}
+                                            </span>
+                                        @endif
+                                    </div>
                                 </td>
                                 <td class="py-3.5 px-4 text-gray-500">
                                     {{ $o->created_at->format('M d, Y') }}

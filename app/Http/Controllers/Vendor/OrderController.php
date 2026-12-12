@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Vendor;
 
 use App\Http\Controllers\Controller;
+use App\Models\OrderReplacement;
 use App\Models\VendorOrder;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -27,7 +28,7 @@ class OrderController extends Controller
     {
         $vendor = Auth::user()->vendorProfile;
         $vendorOrder = $vendor->vendorOrders()
-            ->with(['order.user', 'orderItems.product'])
+            ->with(['order.user', 'orderItems.product', 'replacements.orderItem'])
             ->findOrFail($id);
 
         return view('vendor.orders.show', compact('vendorOrder'));
@@ -62,5 +63,23 @@ class OrderController extends Controller
         }
 
         return back()->with('success', 'Order status updated to ' . ucfirst($request->status));
+    }
+
+    public function updateReplacementStatus(Request $request, $id)
+    {
+        $vendor = Auth::user()->vendorProfile;
+        $replacement = OrderReplacement::where('vendor_id', $vendor->id)->findOrFail($id);
+
+        $request->validate([
+            'status' => 'required|in:pending,approved,rejected,completed',
+            'vendor_note' => 'nullable|string|max:1000',
+        ]);
+
+        $replacement->update([
+            'status' => $request->status,
+            'vendor_note' => $request->vendor_note,
+        ]);
+
+        return back()->with('success', 'Replacement request updated to ' . ucfirst($request->status));
     }
 }

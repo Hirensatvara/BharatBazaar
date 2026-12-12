@@ -3,7 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <meta name="referrer" content="no-referrer">
     <title>@yield('title', 'BharatBazaar') - India's Multi-Vendor Marketplace</title>
+    <!-- Favicon / Brand Logo for Browser Tab -->
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('favicon-32x32.png') }}?v={{ time() }}">
+    <link rel="icon" type="image/png" sizes="16x16" href="{{ asset('favicon-16x16.png') }}?v={{ time() }}">
+    <link rel="shortcut icon" type="image/x-icon" href="{{ asset('favicon.ico') }}?v={{ time() }}">
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('apple-touch-icon.png') }}?v={{ time() }}">
     <!-- Tailwind CSS CDN for instant rendering -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -63,11 +70,14 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-16 gap-4">
                 <!-- Logo -->
-                <div class="flex items-center space-x-3 shrink-0">
+                <div class="flex items-center shrink-0">
                     <a href="{{ route('home') }}" class="flex items-center gap-2 text-2xl font-black tracking-tight text-gray-900">
-                        <span class="bg-gradient-to-r from-white-600 to-amber-500 text-white w-9 h-9 rounded-xl flex items-center justify-center shadow-amber-200 shadow-md">
-                    <img src="build/assets/images/BharatBazzar_Logo.png">
-                        </span>
+                        <img src="{{ asset('build/assets/images/BharatBazzar_Logo.png') }}"
+                             alt="BharatBazaar Logo"
+                             class="h-10 w-10 object-contain rounded-xl bg-white p-1 shadow-sm border border-gray-200"
+                             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <!-- Fallback icon if image fails -->
+                        <span style="display:none" class="bg-gradient-to-r from-orange-500 to-amber-500 text-white w-10 h-10 rounded-xl items-center justify-center shadow-md font-black text-lg">B</span>
                         <span>Bharat<span class="text-orange-600">Bazaar</span></span>
                     </a>
                 </div>
@@ -199,7 +209,7 @@
             </div>
         @endif
 
-        @if($errors->any())
+        @if(isset($errors) && $errors->any())
             <div class="p-4 mb-4 text-sm text-red-800 rounded-xl bg-red-50 border border-red-200" role="alert">
                 <div class="flex items-center font-semibold mb-1">
                     <i class="fa-solid fa-triangle-exclamation text-red-600 mr-2"></i>
@@ -226,9 +236,9 @@
                 <!-- Brand Info -->
                 <div class="space-y-4">
                     <div class="flex items-center gap-2 text-xl font-black tracking-tight text-white">
-                        <span class="bg-gradient-to-r from-orange-600 to-amber-500 text-white w-8 h-8 rounded-lg flex items-center justify-center">
-                            <i class="fa-solid fa-bag-shopping"></i>
-                        </span>
+                        <img src="{{ asset('build/assets/images/BharatBazzar_Logo.png') }}"
+                             alt="BharatBazaar Logo"
+                             class="w-8 h-8 rounded-lg object-contain bg-white p-0.5">
                         <span>Bharat<span class="text-orange-400">Bazaar</span></span>
                     </div>
                     <p class="text-sm leading-relaxed text-gray-400">
