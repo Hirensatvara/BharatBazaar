@@ -2,15 +2,14 @@
 
 namespace App\Http\Controllers;
 
-use App\Mail\ResetPasswordOtp;
 use App\Models\User;
+use App\Services\OtpMailService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Log;
-use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\RateLimiter;
 
 class ForgotPasswordController extends Controller
@@ -83,10 +82,13 @@ class ForgotPasswordController extends Controller
         // Dispatch Email
         $user = User::where('email', $email)->first();
         try {
-            Mail::to($user->email)->send(new ResetPasswordOtp($user, $otp));
-        } catch (\Exception $e) {
+            app(OtpMailService::class)->sendPasswordResetOtp($user, $otp);
+        } catch (\Throwable $e) {
             Log::error("Password reset OTP mail failed for {$email}: " . $e->getMessage());
-            // We proceed so the user can test/complete verification
+            RateLimiter::clear($throttleKey);
+            return redirect()->back()
+                ->withInput()
+                ->withErrors(['email' => 'Could not send OTP email. Please check mail settings (on Render Free hosting, configure BREVO_API_KEY over HTTPS).']);
         }
 
         return redirect()->route('password.reset')
@@ -219,9 +221,12 @@ class ForgotPasswordController extends Controller
 
         $user = User::where('email', $email)->first();
         try {
-            Mail::to($user->email)->send(new ResetPasswordOtp($user, $otp));
-        } catch (\Exception $e) {
+            app(OtpMailService::class)->sendPasswordResetOtp($user, $otp);
+        } catch (\Throwable $e) {
             Log::error("Password reset OTP resend failed for {$email}: " . $e->getMessage());
+            RateLimiter::clear($throttleKey);
+            return redirect()->back()
+                ->withErrors(['resend' => 'Could not send OTP email. Please check mail settings (on Render Free hosting, configure BREVO_API_KEY over HTTPS).']);
         }
 
         return redirect()->back()

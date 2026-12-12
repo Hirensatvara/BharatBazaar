@@ -13,9 +13,9 @@ services:
       - key: APP_DEBUG
         value: "false"
       - key: APP_URL
-        value: https://bharatbazaar.onrender.com
+        value: https://bharatbazaar-dvol.onrender.com
       - key: APP_KEY
-        generateValue: true
+        sync: false
       - key: LOG_CHANNEL
         value: stderr
       - key: LOG_LEVEL
@@ -65,6 +65,10 @@ services:
       - key: MAIL_PASSWORD
         sync: false
       - key: MAIL_FROM_ADDRESS
+        sync: false
+      - key: MAIL_TIMEOUT
+        value: "10"
+      - key: BREVO_API_KEY
         sync: false
       - key: RUN_MIGRATIONS
         value: "true"

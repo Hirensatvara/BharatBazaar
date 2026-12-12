@@ -287,7 +287,7 @@
             </div>
 
             <div class="mt-12 pt-8 border-t border-gray-800 flex flex-col sm:flex-row justify-between items-center text-xs text-gray-500">
-                <p>&copy; {{ date('Y') }} BharatBazaar Platform. Proudly built with PHP Laravel & MySQL.</p>
+                <p>&copy; {{ date('Y') }} BharatBazaar Platform Build By Hiren Satvara</p>
                 <div class="flex space-x-6 mt-4 sm:mt-0">
                     <a href="#" class="hover:text-gray-400">Privacy Policy</a>
                     <a href="#" class="hover:text-gray-400">Terms of Service</a>

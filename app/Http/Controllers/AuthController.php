@@ -2,15 +2,15 @@
 
 namespace App\Http\Controllers;
 
-use App\Mail\VerifyEmailOtp;
 use App\Models\User;
 use App\Models\VendorProfile;
 use App\Rules\NoDisposableEmail;
+use App\Services\OtpMailService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 
 class AuthController extends Controller
@@ -130,9 +130,10 @@ class AuthController extends Controller
         Cache::put($this->otpCacheKey($user->id), $otp, self::OTP_TTL);
 
         try {
-            Mail::to($user->email)->send(new VerifyEmailOtp($user, $otp));
+            app(OtpMailService::class)->sendVerificationOtp($user, $otp);
             $message = 'Account created! A 6-digit verification code has been sent to ' . $user->email . '. Check your inbox and spam folder.';
-        } catch (\Exception $e) {
+        } catch (\Throwable $e) {
+            Log::error('Registration OTP mail failed for ' . $user->email . ': ' . $e->getMessage());
             Cache::forget($this->otpCacheKey($user->id));
             $message = 'Account created! Could not send verification email automatically. Please click "Send Verification Code" below.';
         }

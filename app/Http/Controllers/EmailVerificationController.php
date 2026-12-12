@@ -2,11 +2,11 @@
 
 namespace App\Http\Controllers;
 
-use App\Mail\VerifyEmailOtp;
+use App\Services\OtpMailService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cache;
-use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\RateLimiter;
 
 class EmailVerificationController extends Controller
@@ -70,14 +70,14 @@ class EmailVerificationController extends Controller
         // Store OTP in FILE CACHE — no database involved
         Cache::put($this->otpCacheKey($user->id), $otp, self::OTP_TTL);
 
-        // Send immediately via Gmail SMTP
+        // Send via HTTPS mail API (Brevo) or configured SMTP
         try {
-            Mail::to($user->email)->send(new VerifyEmailOtp($user, $otp));
-        } catch (\Exception $e) {
-            // Remove OTP from cache if mail fails
+            app(OtpMailService::class)->sendVerificationOtp($user, $otp);
+        } catch (\Throwable $e) {
+            Log::error('Verification OTP mail failed for ' . $user->email . ': ' . $e->getMessage());
             Cache::forget($this->otpCacheKey($user->id));
             return redirect()->back()->withErrors([
-                'otp' => 'Could not send email. Please check your mail settings. Error: ' . $e->getMessage(),
+                'otp' => 'Could not send email. Please check your mail settings (on Render Free hosting, configure BREVO_API_KEY over HTTPS). Error: ' . $e->getMessage(),
             ]);
         }
 
