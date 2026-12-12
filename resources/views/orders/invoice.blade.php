@@ -35,7 +35,7 @@
         <div class="border-b-2 border-gray-900 pb-6 mb-6">
             <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                 <div class="flex items-center gap-3">
-                    <img src="{{ asset('build/assets/images/BharatBazzar_Logo.png') }}"
+                    <img src="{{ asset('images/BharatBazzar_Logo.png') }}"
                          alt="BharatBazaar"
                          class="w-12 h-12 object-contain rounded-xl border border-gray-200 p-1 bg-white">
                     <div>

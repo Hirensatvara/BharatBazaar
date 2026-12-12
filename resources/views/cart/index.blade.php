@@ -30,25 +30,25 @@
                 @foreach($vendorGroups as $vId => $group)
                     <div class="bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-xs">
                         <!-- Vendor Store Header -->
-                        <div class="bg-slate-50 px-6 py-3.5 border-b border-gray-200 flex items-center justify-between">
-                            <div class="flex items-center gap-2.5">
-                                <i class="fa-solid fa-store text-emerald-600"></i>
+                        <div class="bg-slate-50 px-4 sm:px-6 py-3.5 border-b border-gray-200 flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex flex-wrap items-center gap-2 min-w-0">
+                                <i class="fa-solid fa-store text-emerald-600 shrink-0"></i>
                                 <span class="text-xs text-gray-400 font-semibold">Store:</span>
-                                <a href="{{ route('vendor.store', $group['vendor_slug']) }}" class="text-xs font-bold text-gray-900 hover:text-indigo-600">
+                                <a href="{{ route('vendor.store', $group['vendor_slug']) }}" class="text-xs font-bold text-gray-900 hover:text-indigo-600 truncate">
                                     {{ $group['vendor_name'] }}
                                 </a>
-                                <span class="bg-emerald-100 text-emerald-800 text-[10px] font-bold px-2 py-0.5 rounded-full">Fulfillment Partner</span>
+                                <span class="bg-emerald-100 text-emerald-800 text-[10px] font-bold px-2 py-0.5 rounded-full whitespace-nowrap">Fulfillment Partner</span>
                             </div>
-                            <span class="text-xs text-gray-500 font-mono">Subtotal: <strong>₹{{ number_format($group['subtotal'], 2) }}</strong></span>
+                            <span class="text-xs text-gray-500 font-mono whitespace-nowrap">Subtotal: <strong>₹{{ number_format($group['subtotal'], 2) }}</strong></span>
                         </div>
 
                         <!-- Vendor Items -->
                         <div class="divide-y divide-gray-100">
                             @foreach($group['items'] as $productId => $item)
-                                <div class="p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-                                    <div class="flex items-center gap-4 w-full sm:w-auto">
-                                        <img src="{{ $item['image'] }}" alt="{{ $item['name'] }}" referrerpolicy="no-referrer" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600&auto=format&fit=crop&q=80';" class="w-20 h-20 rounded-xl object-cover border border-gray-100 shrink-0">
-                                        <div class="space-y-1">
+                                <div class="p-4 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                                    <div class="flex items-start sm:items-center gap-3 sm:gap-4 w-full sm:w-auto min-w-0">
+                                        <img src="{{ $item['image'] }}" alt="{{ $item['name'] }}" referrerpolicy="no-referrer" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600&auto=format&fit=crop&q=80';" class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl object-cover border border-gray-100 shrink-0">
+                                        <div class="space-y-1 min-w-0 flex-1">
                                             <h3 class="text-sm font-bold text-gray-900 hover:text-indigo-600">
                                                 <a href="{{ route('products.show', $item['slug']) }}">{{ $item['name'] }}</a>
                                             </h3>

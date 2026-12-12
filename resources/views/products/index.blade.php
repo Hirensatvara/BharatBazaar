@@ -21,10 +21,24 @@
         </div>
     </div>
 
-    <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
+    <div class="grid grid-cols-1 lg:grid-cols-4 gap-6 lg:gap-8" x-data="{ filtersOpen: false }">
+        <!-- Mobile Filter Toggle -->
+        <div class="lg:hidden flex items-center justify-between gap-3">
+            <button type="button"
+                    @click="filtersOpen = !filtersOpen"
+                    :aria-expanded="filtersOpen.toString()"
+                    class="w-full py-3 px-4 bg-white border border-gray-200 rounded-xl shadow-xs text-xs font-bold text-gray-800 flex items-center justify-between">
+                <span class="flex items-center gap-2">
+                    <i class="fa-solid fa-sliders text-indigo-600"></i>
+                    <span>Filters & Sort</span>
+                </span>
+                <i class="fa-solid text-gray-400" :class="filtersOpen ? 'fa-chevron-up' : 'fa-chevron-down'"></i>
+            </button>
+        </div>
+
         <!-- Filter Sidebar -->
-        <aside class="lg:col-span-1">
-            <div class="bg-white p-6 rounded-2xl border border-gray-200 sticky top-24 space-y-6">
+        <aside class="lg:col-span-1" :class="filtersOpen ? 'block' : 'hidden lg:block'">
+            <div class="bg-white p-5 sm:p-6 rounded-2xl border border-gray-200 lg:sticky lg:top-24 space-y-6">
                 <div class="flex items-center justify-between pb-4 border-b border-gray-100">
                     <h2 class="text-sm font-bold uppercase tracking-wider text-gray-900 flex items-center gap-2">
                         <i class="fa-solid fa-sliders text-indigo-600"></i>

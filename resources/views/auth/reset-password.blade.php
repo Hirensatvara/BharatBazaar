@@ -10,7 +10,7 @@
         <!-- Logo -->
         <div class="flex justify-center items-center mb-6">
             <a href="{{ route('home') }}" class="flex items-center justify-center" aria-label="BharatBazaar Home">
-                <img src="{{ asset('build/assets/images/BharatBazzar_Logo.png') }}"
+                <img src="{{ asset('images/BharatBazzar_Logo.png') }}"
                      alt="BharatBazaar Logo"
                      class="w-20 h-20 object-contain object-center">
             </a>

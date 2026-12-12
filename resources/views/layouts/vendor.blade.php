@@ -35,28 +35,29 @@
     <style>[x-cloak] { display: none !important; }</style>
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
 </head>
-<body class="bg-gray-100 font-sans antialiased text-gray-800">
+<body class="bg-gray-100 font-sans antialiased text-gray-800 overflow-x-hidden">
     @php
         $vendor = Auth::user()->vendorProfile;
     @endphp
 
-    <div class="flex h-screen overflow-hidden" x-data="{ sidebarOpen: false }">
+    <div class="flex min-h-screen min-h-dvh lg:h-dvh lg:overflow-hidden" x-data="{ sidebarOpen: false }">
         <!-- Sidebar Backdrop for mobile -->
-        <div x-show="sidebarOpen" @click="sidebarOpen = false" x-cloak class="fixed inset-0 z-20 bg-black/50 lg:hidden"></div>
+        <div x-show="sidebarOpen" @click="sidebarOpen = false" x-cloak class="fixed inset-0 z-30 bg-black/50 lg:hidden"></div>
 
         <!-- Vendor Sidebar -->
-        <aside :class="sidebarOpen ? 'translate-x-0' : '-translate-x-full'" class="fixed inset-y-0 left-0 z-30 w-64 bg-slate-900 text-slate-300 transition-transform duration-300 ease-in-out lg:static lg:translate-x-0 flex flex-col justify-between">
+        <aside :class="sidebarOpen ? 'translate-x-0' : '-translate-x-full'" class="fixed inset-y-0 left-0 z-40 w-64 max-w-[85dvw] bg-slate-900 text-slate-300 transition-transform duration-300 ease-in-out lg:static lg:translate-x-0 flex flex-col justify-between overflow-y-auto shrink-0">
             <div>
                 <!-- Brand / Store Info -->
-                <div class="h-16 flex items-center px-6 bg-slate-950 border-b border-slate-800 justify-between">
-                    <a href="{{ route('vendor.dashboard') }}" class="flex items-center gap-2 text-white font-bold text-lg">
-                        <img src="{{ asset('build/assets/images/BharatBazzar_Logo.png') }}"
+                <div class="h-16 flex items-center px-6 bg-slate-950 border-b border-slate-800 justify-between sticky top-0 z-10 shrink-0">
+                    <a href="{{ route('vendor.dashboard') }}" class="flex items-center gap-2 text-white font-bold text-lg whitespace-nowrap">
+                        <img src="{{ asset('images/BharatBazzar_Logo.png') }}"
                              alt="BharatBazaar"
-                             class="w-8 h-8 rounded-lg object-contain bg-white p-0.5"
+                             width="32" height="32"
+                             class="w-8 h-8 rounded-lg object-contain bg-white p-0.5 shrink-0"
                              onerror="this.style.display='none';">
                         <span>Seller<span class="text-emerald-400">Portal</span></span>
                     </a>
-                    <button @click="sidebarOpen = false" class="lg:hidden text-slate-400 hover:text-white">
+                    <button type="button" @click="sidebarOpen = false" aria-label="Close sidebar" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800">
                         <i class="fa-solid fa-xmark"></i>
                     </button>
                 </div>
@@ -134,17 +135,17 @@
         </aside>
 
         <!-- Main Content Area -->
-        <div class="flex-1 flex flex-col overflow-y-auto">
+        <div class="flex-1 flex flex-col min-w-0 overflow-x-hidden lg:overflow-y-auto">
             <!-- Top Navbar -->
-            <header class="bg-white border-b border-gray-200 h-16 flex items-center justify-between px-4 sm:px-6 z-10 sticky top-0 shadow-sm">
-                <div class="flex items-center gap-3">
-                    <button @click="sidebarOpen = true" class="lg:hidden p-2 text-gray-600 hover:text-gray-900 focus:outline-none">
+            <header class="bg-white border-b border-gray-200 h-16 flex items-center justify-between gap-3 px-4 sm:px-6 z-20 sticky top-0 shadow-sm shrink-0">
+                <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+                    <button type="button" @click="sidebarOpen = true" aria-label="Open sidebar" class="lg:hidden inline-flex items-center justify-center w-10 h-10 -ml-2 rounded-xl text-gray-600 hover:text-gray-900 hover:bg-gray-100 focus:outline-none shrink-0">
                         <i class="fa-solid fa-bars text-lg"></i>
                     </button>
-                    <h1 class="text-lg font-bold text-gray-900">@yield('header_title', 'Vendor Dashboard')</h1>
+                    <h1 class="text-base sm:text-lg font-bold text-gray-900 truncate">@yield('header_title', 'Vendor Dashboard')</h1>
                 </div>
 
-                <div class="flex items-center gap-4">
+                <div class="flex items-center gap-2 sm:gap-4 shrink-0">
                     @if($vendor)
                         <div class="hidden sm:flex items-center gap-2 bg-emerald-50 text-emerald-800 px-3 py-1.5 rounded-full border border-emerald-200 text-xs font-semibold">
                             <i class="fa-solid fa-wallet text-emerald-600"></i>

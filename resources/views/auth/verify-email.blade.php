@@ -11,7 +11,7 @@
                class="flex items-center justify-center"
                aria-label="BharatBazzar Home">
                 <img
-                    src="{{ asset('build/assets/images/BharatBazzar_Logo.png') }}"
+                    src="{{ asset('images/BharatBazzar_Logo.png') }}"
                     alt="BharatBazzar Logo"
                     class="w-20 h-20 object-contain object-center"
                 >
