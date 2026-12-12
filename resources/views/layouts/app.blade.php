@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="overflow-x-hidden">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -40,11 +40,11 @@
     <!-- Alpine.js for lightweight interactions -->
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
 </head>
-<body class="bg-gray-50 text-gray-800 flex flex-col min-h-screen min-h-dvh overflow-x-hidden">
+<body class="bg-gray-50 text-gray-800 flex flex-col min-h-screen min-h-dvh w-full overflow-x-hidden">
 
     <!-- Top Announcement Bar -->
-    <div class="bg-gray-950 text-gray-300 text-xs py-2 px-4 border-b border-gray-800">
-        <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-x-4 gap-y-1.5">
+    <div class="bg-gray-950 text-gray-300 text-[11px] sm:text-xs py-2 px-3 sm:px-4 border-b border-gray-800">
+        <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-x-3 gap-y-1">
             <div class="flex items-center space-x-3 sm:space-x-4">
                 <span class="inline-flex items-center gap-1.5"><i class="fa-solid fa-truck-fast text-amber-400" aria-hidden="true"></i> <span>Pan-India Shipping</span></span>
                 <span class="hidden md:inline text-gray-600">|</span>
@@ -68,29 +68,29 @@
     </div>
 
     <!-- Main Navigation Bar -->
-    <header class="bg-white border-b border-gray-200 sticky top-0 z-40 shadow-sm" x-data="{ mobileMenuOpen: false }">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-16 gap-2 sm:gap-4">
+    <header class="bg-white border-b border-gray-200 sticky top-0 z-40 shadow-sm w-full" x-data="{ mobileMenuOpen: false }">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-14 sm:h-16 gap-2 sm:gap-4">
                 <!-- Logo & Mobile Menu Toggle -->
-                <div class="flex items-center gap-2 shrink-0 min-w-0">
+                <div class="flex items-center gap-1.5 sm:gap-2 min-w-0">
                     <button type="button"
                             @click="mobileMenuOpen = !mobileMenuOpen"
                             :aria-expanded="mobileMenuOpen.toString()"
                             aria-controls="mobile-nav-menu"
                             aria-label="Toggle navigation menu"
-                            class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-xl text-gray-700 hover:bg-gray-100 transition">
-                        <i class="fa-solid text-lg" :class="mobileMenuOpen ? 'fa-xmark' : 'fa-bars'" aria-hidden="true"></i>
+                            class="md:hidden inline-flex items-center justify-center w-9 h-9 rounded-xl text-gray-700 hover:bg-gray-100 transition shrink-0">
+                        <i class="fa-solid text-base" :class="mobileMenuOpen ? 'fa-xmark' : 'fa-bars'" aria-hidden="true"></i>
                     </button>
 
-                    <a href="{{ route('home') }}" class="flex items-center gap-2 text-lg sm:text-2xl font-black tracking-tight text-gray-900 whitespace-nowrap">
+                    <a href="{{ route('home') }}" class="flex items-center gap-1.5 sm:gap-2 text-base sm:text-2xl font-black tracking-tight text-gray-900 min-w-0">
                         <img src="{{ asset('images/BharatBazzar_Logo.png') }}"
                              alt="BharatBazaar Logo"
                              width="40" height="40"
-                             class="h-9 w-9 sm:h-10 sm:w-10 object-contain rounded-xl bg-white p-1 shadow-sm border border-gray-200 shrink-0"
+                             class="h-8 w-8 sm:h-10 sm:w-10 object-contain rounded-xl bg-white p-0.5 sm:p-1 shadow-sm border border-gray-200 shrink-0"
                              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                         <!-- Fallback icon if image fails -->
-                        <span style="display:none" class="bg-gradient-to-r from-orange-500 to-amber-500 text-white w-9 h-9 sm:w-10 sm:h-10 rounded-xl items-center justify-center shadow-md font-black text-base sm:text-lg shrink-0">B</span>
-                        <span>Bharat<span class="text-orange-600">Bazaar</span></span>
+                        <span style="display:none" class="bg-gradient-to-r from-orange-500 to-amber-500 text-white w-8 h-8 sm:w-10 sm:h-10 rounded-xl items-center justify-center shadow-md font-black text-sm sm:text-lg shrink-0">B</span>
+                        <span class="truncate">Bharat<span class="text-orange-600">Bazaar</span></span>
                     </a>
                 </div>
 
@@ -174,10 +174,10 @@
                         </div>
                     @else
                         <div class="flex items-center space-x-1.5 sm:space-x-2">
-                            <a href="{{ route('login') }}" class="text-xs sm:text-sm font-semibold text-gray-700 hover:text-indigo-600 px-2.5 sm:px-3 py-2 rounded-lg transition whitespace-nowrap">
+                            <a href="{{ route('login') }}" class="hidden sm:inline-flex text-sm font-semibold text-gray-700 hover:text-indigo-600 px-3 py-2 rounded-lg transition whitespace-nowrap">
                                 Log In
                             </a>
-                            <a href="{{ route('register') }}" class="text-xs sm:text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 px-3 sm:px-4 py-2 rounded-full shadow-sm transition whitespace-nowrap">
+                            <a href="{{ route('register') }}" class="text-xs sm:text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full shadow-sm transition whitespace-nowrap">
                                 Sign Up
                             </a>
                         </div>
@@ -225,6 +225,15 @@
                             <i class="fa-solid fa-gauge w-5 text-center" aria-hidden="true"></i> Admin Panel
                         </a>
                     @endif
+                @else
+                    <div class="pt-2 border-t border-gray-100 grid grid-cols-2 gap-2 px-1">
+                        <a href="{{ route('login') }}" class="text-center py-2.5 rounded-xl border border-gray-300 text-gray-700 font-semibold hover:bg-gray-50">
+                            Log In
+                        </a>
+                        <a href="{{ route('register') }}" class="text-center py-2.5 rounded-xl bg-indigo-600 text-white font-semibold hover:bg-indigo-700">
+                            Sign Up
+                        </a>
+                    </div>
                 @endauth
             </div>
         </div>

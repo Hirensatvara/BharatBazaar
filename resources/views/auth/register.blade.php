@@ -3,8 +3,8 @@
 @section('title', 'Create an Account')
 
 @section('content')
-<div class="max-w-xl mx-auto my-12 px-4" x-data="{ accountType: '{{ request('type') === 'vendor' ? 'vendor' : 'customer' }}' }">
-    <div class="bg-white p-8 rounded-2xl shadow-xl border border-gray-100">
+<div class="max-w-xl mx-auto my-6 sm:my-12 px-4" x-data="{ accountType: '{{ request('type') === 'vendor' ? 'vendor' : 'customer' }}' }">
+    <div class="bg-white p-6 sm:p-8 rounded-2xl shadow-xl border border-gray-100">
 
         <!-- Logo -->
         <div class="flex justify-center items-center mb-6">

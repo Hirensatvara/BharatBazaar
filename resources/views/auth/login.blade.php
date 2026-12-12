@@ -3,8 +3,8 @@
 @section('title', 'Sign In')
 
 @section('content')
-<div class="max-w-md mx-auto my-12 px-4">
-    <div class="bg-white p-8 rounded-2xl shadow-xl border border-gray-100">
+<div class="max-w-md mx-auto my-6 sm:my-12 px-4">
+    <div class="bg-white p-6 sm:p-8 rounded-2xl shadow-xl border border-gray-100">
 
         <!-- Logo -->
         <div class="flex justify-center items-center mb-6">
