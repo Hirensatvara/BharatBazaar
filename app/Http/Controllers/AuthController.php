@@ -149,15 +149,4 @@ class AuthController extends Controller
 
         return redirect()->route('home')->with('success', 'You have been successfully logged out.');
     }
-
-    private function redirectBasedOnRole(User $user)
-    {
-        if ($user->isAdmin()) {
-            return redirect()->intended(route('admin.dashboard'));
-        }
-        if ($user->isVendor()) {
-            return redirect()->intended(route('vendor.dashboard'));
-        }
-        return redirect()->intended(route('customer.dashboard'));
-    }
 }

@@ -142,18 +142,4 @@ class EmailVerificationController extends Controller
         return $this->redirectBasedOnRole($user)
             ->with('success', '✅ Email verified successfully! Welcome to BharatBazaar.');
     }
-
-    /**
-     * Redirect after verification based on user role.
-     */
-    private function redirectBasedOnRole($user)
-    {
-        if ($user->isAdmin()) {
-            return redirect()->intended(route('admin.dashboard'));
-        }
-        if ($user->isVendor()) {
-            return redirect()->intended(route('vendor.dashboard'));
-        }
-        return redirect()->intended(route('customer.dashboard'));
-    }
 }
